@@ -1,0 +1,47 @@
+plugins {
+    alias(libs.plugins.androidApplication)
+}
+
+android {
+    namespace 'com.patrickzedler.tertiary'
+    compileSdk = 36
+
+    defaultConfig {
+        applicationId = "com.patrickzedler.tertiary"
+        minSdk = 34
+        targetSdk = 36
+        versionCode = 1
+        versionName = "1.0"
+    }
+
+    buildTypes {
+        release {
+            postprocessing {
+                removeUnusedCode = true
+                removeUnusedResources = true
+                obfuscate = false
+                optimizeCode = true
+                proguardFiles {
+                    getDefaultProguardFile('proguard-android-optimize.txt')
+                    'proguard-rules.pro'
+                }
+            }
+            debuggable = false
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_11
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+
+    buildFeatures {
+        viewBinding = true
+        buildConfig = true
+    }
+}
+
+dependencies {
+    implementation(libs.appcompat)
+    implementation(libs.material)
+}

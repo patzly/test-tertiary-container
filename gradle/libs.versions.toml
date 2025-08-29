@@ -1,0 +1,11 @@
+[versions]
+agp = "8.12.2"
+appcompat = "1.7.1"
+material = "1.14.0-alpha04"
+
+[libraries]
+appcompat = { group = "androidx.appcompat", name = "appcompat", version.ref = "appcompat" }
+material = { group = "com.google.android.material", name = "material", version.ref = "material" }
+
+[plugins]
+androidApplication = { id = "com.android.application", version.ref = "agp" }
